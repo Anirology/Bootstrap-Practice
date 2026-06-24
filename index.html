@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Component Showcase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Minimal Custom CSS for Card Flip & Pure CSS Toast Positioning */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 420px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        /* Flips the card on hover */
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-light py-5">
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-5">
+        <h2 class="h4 mb-1">Cards — Flip + Modal Preview</h2>
+        <p class="text-muted small mb-4">Flip cards with quick-view modal and price badge.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card h-100 shadow-sm text-start">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Sleek Headphones" style="height: 200px; object-fit: cover;">
+                            <div class="card-body d-flex flex-col flex-column justify-content-between">
+                                <div>
+                                    <h5 class="card-title mb-1">Sleek Headphones</h5>
+                                    <p class="text-muted small">Wireless, noise-cancelling</p>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="fw-bold">$129</span>
+                                    <div>
+                                        <button class="btn btn-outline-primary btn-sm me-1" data-bs-toggle="modal" data-bs-target="#modalHeadphones">Quick View</button>
+                                        <button class="btn btn-primary btn-sm">Buy</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted small bg-transparent border-top-0 pb-3">Updated 2 days ago</div>
+                        </div>
+                        <div class="flip-card-back card h-100 shadow-sm bg-dark text-white p-4 d-flex flex-column justify-content-between align-items-center text-center">
+                            <div>
+                                <h5 class="mt-3">Sleek Headphones</h5>
+                                <hr class="border-light w-50 mx-auto">
+                                <p class="small">Experience premium audio clarity with hybrid active noise cancellation, 40-hour battery life, and ultra-comfortable memory foam earcups.</p>
+                            </div>
+                            <button class="btn btn-light btn-sm mb-3" data-bs-toggle="modal" data-bs-target="#modalHeadphones">Preview Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card h-100 shadow-sm text-start">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Smart Watch" style="height: 200px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h5 class="card-title mb-1">Smart Watch</h5>
+                                    <p class="text-muted small">Fitness tracking, heart rate monitor</p>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="fw-bold">$199</span>
+                                    <div>
+                                        <button class="btn btn-outline-primary btn-sm me-1" data-bs-toggle="modal" data-bs-target="#modalWatch">Quick View</button>
+                                        <button class="btn btn-primary btn-sm">Buy</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted small bg-transparent border-top-0 pb-3">Updated 1 day ago</div>
+                        </div>
+                        <div class="flip-card-back card h-100 shadow-sm bg-dark text-white p-4 d-flex flex-column justify-content-between align-items-center text-center">
+                            <div>
+                                <h5 class="mt-3">Smart Watch</h5>
+                                <hr class="border-light w-50 mx-auto">
+                                <p class="small">Track your vitals seamlessly. Featuring built-in GPS, continuous heart rate tracking, sleep insights, and water-resistance up to 50 meters.</p>
+                            </div>
+                            <button class="btn btn-light btn-sm mb-3" data-bs-toggle="modal" data-bs-target="#modalWatch">Preview Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card h-100 shadow-sm text-start">
+                            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Wireless Speaker" style="height: 200px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h5 class="card-title mb-1">Wireless Speaker</h5>
+                                    <p class="text-muted small">Portable, waterproof, high bass</p>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="fw-bold">$89</span>
+                                    <div>
+                                        <button class="btn btn-outline-primary btn-sm me-1" data-bs-toggle="modal" data-bs-target="#modalSpeaker">Quick View</button>
+                                        <button class="btn btn-primary btn-sm">Buy</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted small bg-transparent border-top-0 pb-3">Updated today</div>
+                        </div>
+                        <div class="flip-card-back card h-100 shadow-sm bg-dark text-white p-4 d-flex flex-column justify-content-between align-items-center text-center">
+                            <div>
+                                <h5 class="mt-3">Wireless Speaker</h5>
+                                <hr class="border-light w-50 mx-auto">
+                                <p class="small">Bring the party anywhere with 360-degree deep bass sound output, IPX7 waterproof rating, and custom audio profiles via app controls.</p>
+                            </div>
+                            <button class="btn btn-light btn-sm mb-3" data-bs-toggle="modal" data-bs-target="#modalSpeaker">Preview Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalHeadphones" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0"><button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body p-0 text-center"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" class="img-fluid w-100 rounded-bottom" alt="Sleek Headphones Big Size"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalWatch" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body p-0 text-center"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80" class="img-fluid w-100 rounded-bottom" alt="Smart Watch Big Size"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalSpeaker" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body p-0 text-center"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1200&q=80" class="img-fluid w-100 rounded-bottom" alt="Wireless Speaker Big Size"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-5">
+        <ul class="nav nav-pills border rounded p-1 d-inline-flex mb-4 bg-light">
+            <li class="nav-item"><a class="nav-link active py-1 px-3" href="#">All</a></li>
+            <li class="nav-item"><a class="nav-link py-1 px-3" href="#">Web</a></li>
+            <li class="nav-item"><a class="nav-link py-1 px-3" href="#">Mobile</a></li>
+        </ul>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="card p-3 shadow-sm border-0 bg-light">Web Project A</div></div>
+            <div class="col-md-4"><div class="card p-3 shadow-sm border-0 bg-light">Mobile App B</div></div>
+            <div class="col-md-4"><div class="card p-3 shadow-sm border-0 bg-light">Web Project C</div></div>
+        </div>
+    </div>
+
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-5 relative" style="min-height: 250px;">
+        <h2 class="h4 mb-4">Multiple Bootstrap Toasts without JS</h2>
+        
+        <div class="toast show position-absolute top-0 start-50 translate-middle-x mt-3 bg-info text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+            <div class="d-flex justify-content-between align-items-center p-2">
+                <span class="small">This is an info alert!</span>
+                <button type="button" class="btn-close btn-close-white ms-5 small" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-end mt-5 pt-5">
+            <div class="toast show bg-warning text-dark border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                <div class="d-flex justify-content-between align-items-center p-2">
+                    <span class="small fw-semibold">This is a warning alert!</span>
+                    <button type="button" class="btn-close ms-5 small" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+
+            <div class="toast show bg-success text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                <div class="d-flex justify-content-between align-items-center p-2">
+                    <span class="small">This is a success alert!</span>
+                    <button type="button" class="btn-close btn-close-white ms-5 small" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-5">
+        <h2 class="h4 mb-1">Modal — Nested confirm</h2>
+        <p class="text-muted small mb-3">Main modal that opens a confirmation modal.</p>
+        
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mainModal">Open Modal</button>
+
+        <div class="modal fade" id="mainModal" tabindex="-1" aria-labelledby="mainModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mainModalLabel">Modal Title</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted">Perform an action that needs confirmation.</p>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmNestedModal">Delete Item</button>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="confirmNestedModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-sm modal-dialog-centered">
+                <div class="modal-content border-danger shadow-lg">
+                    <div class="modal-body text-center p-4">
+                        <h6 class="mb-3 fw-bold">Are you absolutely sure?</h6>
+                        <p class="small text-muted mb-4">This choice cannot be undone.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-danger btn-sm px-3" data-bs-dismiss="modal">Yes, Delete</button>
+                            <button class="btn btn-light btn-sm border px-3" data-bs-toggle="modal" data-bs-target="#mainModal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-5">
+        <h2 class="h4 mb-1">Accordion — Icons & Transition</h2>
+        <p class="text-muted small mb-4">Accordion with icon indicator.</p>
+
+        <div class="accordion" id="bootstrapFaqAccordion">
+            <div class="accordion-item border rounded mb-2">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-light text-primary fw-medium collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        What is Bootstrap?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#bootstrapFaqAccordion">
+                    <div class="accordion-body small text-muted">
+                        Bootstrap is a responsive, mobile-first CSS front-end framework built to make designing dynamic web interfaces faster and easier.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item border rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-light text-dark fw-medium collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        How to use components?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#bootstrapFaqAccordion">
+                    <div class="accordion-body small text-muted">
+                        Simply link the Bootstrap script and style bundles, copy pre-styled component templates, and add specified data attribute classes to map programmatic actions natively.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
